@@ -9,7 +9,7 @@ class Kategori extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nama_kategori', 'deskripsi'];
+    protected $fillable = ['nama', 'deskripsi'];
 
     public function produks()
     {
