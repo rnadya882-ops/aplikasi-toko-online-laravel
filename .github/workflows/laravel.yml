@@ -1,12 +1,12 @@
 name: Laravel CI
 
 on:
-   workflow_dispatch
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
+  workflow_dispatch:
+  
 jobs:
   laravel-tests:
     runs-on: ubuntu-latest
