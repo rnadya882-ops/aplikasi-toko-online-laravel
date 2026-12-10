@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: tokokita_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    networks:
+      - tokokita
+
+  web:
+    image: nginx:alpine
+    container_name: tokokita_web
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - tokokita
+
+  db:
+    image: mysql:8.0
+    container_name: tokokita_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: db_tokokita
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    networks:
+      - tokokita
+
+networks:
+  tokokita:
+    driver: bridge
