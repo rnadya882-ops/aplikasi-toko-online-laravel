@@ -34,6 +34,5 @@ RUN npm install && npm run build
 # Permission
 RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
 
-EXPOSE 9000
-
-CMD ["php-fpm"]
+EXPOSE 8080
+CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
